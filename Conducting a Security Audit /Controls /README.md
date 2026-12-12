@@ -1,94 +1,82 @@
-<h1>Control Categories and Types</h1>
+# Control Categories and Types
 
-<p>Cybersecurity controls are grouped into <strong>three primary categories</strong>. Each plays a critical role in protecting organizational assets, ensuring secure operations, and reducing risk exposure.</p>
+Security controls fall into three categories, and each can also be classed by its function. Together they support a **defence-in-depth** strategy: several layers of protection, so one failure does not expose everything.
 
-<h2>Control Categories</h2>
+## Control categories
 
-<h3>1. Administrative / Managerial Controls</h3>
-<p>These controls address the <strong>human and procedural</strong> elements of cybersecurity. They include policies and procedures that govern how data is managed, who is responsible for protecting it, and how the organization enforces security obligations. Although administrative controls are policy-based, their enforcement may require the use of technical or physical controls.</p>
+### 1. Administrative / managerial controls
 
-<ul>
-  <li>Policies and procedures</li>
-  <li>Employee responsibilities</li>
-  <li>Access control definitions</li>
-  <li>Governance and compliance actions</li>
-</ul>
+These cover the human and procedural side of security: the policies and procedures that govern how data is handled, who is responsible for protecting it, and how obligations are enforced. They are policy-based, but enforcing them often needs technical or physical controls.
 
-<h3>2. Technical Controls</h3>
-<p>Technical controls utilize <strong>technology-based mechanisms</strong> to protect systems, networks, and data. These controls enforce confidentiality, integrity, and availability through automated or system-defined processes.</p>
+- Policies and procedures
+- Employee responsibilities
+- Access control definitions
+- Governance and compliance actions
 
-<ul>
-  <li>Firewalls, IDS/IPS</li>
-  <li>Encryption mechanisms</li>
-  <li>Antivirus solutions</li>
-  <li>Password management systems</li>
-</ul>
+### 2. Technical controls
 
-<h3>3. Physical / Operational Controls</h3>
-<p>These controls focus on <strong>protecting physical assets</strong> from unauthorized access. They prevent tampering, environmental damage, and theft by limiting who can physically interact with critical infrastructure.</p>
+These use technology to protect systems, networks and data, enforcing confidentiality, integrity and availability through automated or system-defined processes.
 
-<ul>
-  <li>Locks and badge readers</li>
-  <li>Lighting and signage</li>
-  <li>CCTV surveillance</li>
-  <li>Secured cabinets and physical barriers</li>
-</ul>
+- Firewalls and IDS/IPS
+- Encryption
+- Antivirus software
+- Password management systems
 
-<hr/>
+### 3. Physical / operational controls
 
-<h2>Control Types</h2>
-<p>Cybersecurity controls can also be categorized based on their <strong>function</strong> and security impact:</p>
+These protect physical assets from unauthorised access, tampering, environmental damage and theft by limiting who can physically reach critical infrastructure.
 
-<ul>
-  <li><strong>Preventative</strong> – Stop an incident from occurring</li>
-  <li><strong>Corrective</strong> – Restore operations after an incident</li>
-  <li><strong>Detective</strong> – Identify events that have occurred or are occurring</li>
-  <li><strong>Deterrent</strong> – Discourage malicious activity by increasing perceived risk</li>
-</ul>
+- Locks and badge readers
+- Lighting and signage
+- CCTV surveillance
+- Locked cabinets and physical barriers
 
-<p>Together, these controls form a <strong>defense-in-depth</strong> strategy, ensuring multiple layers of protection across organizational systems.</p>
+## Control types (by function)
 
-<hr/>
+| Type | Purpose |
+| --- | --- |
+| Preventative | Stop an incident from happening |
+| Detective | Identify events that are happening or have happened |
+| Corrective | Restore operations after an incident |
+| Deterrent | Discourage malicious activity by raising its perceived cost or risk |
 
-<h2>Examples of Controls</h2>
+## Examples
 
-<h3>Administrative / Managerial Controls</h3>
-<table>
-  <tr><th>Control Name</th><th>Type</th><th>Purpose</th></tr>
-  <tr><td>Least Privilege</td><td>Preventative</td><td>Reduce risk and impact from insider threats and compromised accounts</td></tr>
-  <tr><td>Disaster Recovery Plans</td><td>Corrective</td><td>Provide business continuity after incidents</td></tr>
-  <tr><td>Password Policies</td><td>Preventative</td><td>Reduce likelihood of account compromise</td></tr>
-  <tr><td>Access Control Policies</td><td>Preventative</td><td>Protect confidentiality and integrity by defining access rights</td></tr>
-  <tr><td>Account Management Policies</td><td>Preventative</td><td>Reduce attack surface and limit impact of unauthorized access</td></tr>
-  <tr><td>Separation of Duties</td><td>Preventative</td><td>Limit risk by dividing responsibilities among individuals</td></tr>
-</table>
+### Administrative / managerial
 
-<h3>Technical Controls</h3>
-<table>
-  <tr><th>Control Name</th><th>Type</th><th>Purpose</th></tr>
-  <tr><td>Firewall</td><td>Preventative</td><td>Filter unwanted and malicious network traffic</td></tr>
-  <tr><td>IDS/IPS</td><td>Detective</td><td>Detect and prevent anomalous or malicious activity</td></tr>
-  <tr><td>Encryption</td><td>Deterrent</td><td>Protect confidentiality of sensitive information</td></tr>
-  <tr><td>Backups</td><td>Corrective</td><td>Restore systems and data after an event</td></tr>
-  <tr><td>Password Management</td><td>Preventative</td><td>Reduce risk of weak or reused passwords</td></tr>
-  <tr><td>Antivirus Software</td><td>Preventative</td><td>Identify and quarantine known threats</td></tr>
-  <tr><td>Manual Monitoring & Maintenance</td><td>Preventative</td><td>Identify and address vulnerabilities in outdated systems</td></tr>
-</table>
+| Control | Type | Purpose |
+| --- | --- | --- |
+| Least privilege | Preventative | Reduce risk and impact from insider threats and compromised accounts |
+| Disaster recovery plans | Corrective | Provide business continuity after an incident |
+| Password policies | Preventative | Reduce the likelihood of account compromise |
+| Access control policies | Preventative | Protect confidentiality and integrity by defining access rights |
+| Account management policies | Preventative | Reduce the attack surface and limit the impact of unauthorised access |
+| Separation of duties | Preventative | Limit risk by dividing responsibilities among individuals |
 
-<h3>Physical / Operational Controls</h3>
-<table>
-  <tr><th>Control Name</th><th>Type</th><th>Purpose</th></tr>
-  <tr><td>Time-Controlled Safe</td><td>Deterrent</td><td>Reduce physical attack opportunities</td></tr>
-  <tr><td>Adequate Lighting</td><td>Deterrent</td><td>Limit hiding places for attackers</td></tr>
-  <tr><td>CCTV</td><td>Preventative / Detective</td><td>Deter incidents and support investigations</td></tr>
-  <tr><td>Locking Cabinets</td><td>Preventative</td><td>Prevent unauthorized access to network devices</td></tr>
-  <tr><td>Alarm Service Signage</td><td>Deterrent</td><td>Discourage attempts by signaling active protection</td></tr>
-  <tr><td>Locks</td><td>Preventative / Deterrent</td><td>Restrict physical access to assets</td></tr>
-  <tr><td>Fire Detection & Suppression</td><td>Detective / Preventative</td><td>Detect fire and protect physical systems and inventory</td></tr>
-</table>
+### Technical
 
-<hr/>
+| Control | Type | Purpose |
+| --- | --- | --- |
+| Firewall | Preventative | Filter unwanted and malicious network traffic |
+| IDS/IPS | Detective | Detect (and, for IPS, block) anomalous or malicious activity |
+| Encryption | Deterrent | Protect the confidentiality of sensitive information |
+| Backups | Corrective | Restore systems and data after an event |
+| Password management | Preventative | Reduce the risk of weak or reused passwords |
+| Antivirus software | Preventative | Identify and quarantine known threats |
+| Manual monitoring and maintenance | Preventative | Find and address vulnerabilities in outdated systems |
 
-<h2>Summary</h2>
-<p>This audit will assess existing controls, identify gaps, and determine whether current measures provide effective defense in depth, support compliance requirements, and reduce security risks across the organization’s infrastructure.</p>
+### Physical / operational
 
+| Control | Type | Purpose |
+| --- | --- | --- |
+| Time-controlled safe | Deterrent | Reduce physical attack opportunities |
+| Adequate lighting | Deterrent | Limit hiding places for attackers |
+| CCTV | Preventative / Detective | Deter incidents and support investigations |
+| Locking cabinets | Preventative | Prevent unauthorised access to network devices |
+| Alarm service signage | Deterrent | Discourage attempts by signalling active protection |
+| Locks | Preventative / Deterrent | Restrict physical access to assets |
+| Fire detection and suppression | Detective / Preventative | Detect fire and protect physical systems and inventory |
+
+## How this feeds the audit
+
+The audit assesses which of these controls Botium Toys already has, identifies gaps, and judges whether the current measures give effective defence in depth, support compliance and reduce risk. See the [checklist and recommendations](../Controls%20%26%20Compliance%20Checklist).

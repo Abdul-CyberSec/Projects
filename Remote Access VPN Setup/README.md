@@ -1,132 +1,141 @@
-## In this tutorial we will be looking at how to set up a secure VPN on a Proxmox server using WireGuard or Tailscale, allowing remote access without exposing ports.
+# Remote Access VPN on Proxmox (WireGuard or Tailscale)
 
-<h2>❗First of all you should already have: </h2>
+This guide sets up a VPN inside a Proxmox LXC container so you can reach your home lab securely from anywhere. Choose one of two options:
+
+| | WireGuard | Tailscale |
+| --- | --- | --- |
+| How it works | Self-hosted VPN server you manage | Managed mesh VPN built on WireGuard |
+| Inbound port on your router | **Required**: forward the WireGuard UDP port to the container | **Not required** |
+| Best for | Full control, no third-party account | Quick setup, works behind NAT |
+
+## Prerequisites
 
 - A running Proxmox VE server
+- A Debian or Ubuntu LXC container for the VPN, with a **static** IP address
 
-- A Debian/Ubuntu LXC container for the Wireguard/Tailscale VPN
-  
-- Network on the container should be set on static
+> **Security notes.** Read any script before you run it, and change default passwords immediately. The steps below that enable root SSH login are for convenience in a lab. For anything longer-lived, use SSH keys, or skip SSH and open a console from Proxmox (`pct enter <ID>`).
 
+---
 
-  <h1> If you are installing WireGuard follow this following steps: </h1> 
+## Option A: WireGuard
 
-  <h3>1️⃣ Install WireGuard inside our container</h3>
-  
-  SSH into the main node and run this script:
-  
-  bash -c "$(wget -qLO - https://github.com/tteck/Proxmox/raw/main/ct/wireguard.sh)"
-  
-  **Script Source: https://tteck.github.io/Proxmox/**
+### 1. Install WireGuard in the container
 
-  # After the install it will give you an ip address were wireguard will be running off e.g. 192.168.**.**:10086
+SSH into the Proxmox node and run the community helper script:
 
-  <h3>2️⃣ Copy and paste that IP to the search bar and you should be welcomed with this sign in page: </h3>
-  
-![image](https://github.com/user-attachments/assets/47d2992c-74a2-45a7-8c40-d186ab0e9865)
+```bash
+bash -c "$(wget -qLO - https://github.com/tteck/Proxmox/raw/main/ct/wireguard.sh)"
+```
 
-default user and password is admin | admin
+Script source: <https://tteck.github.io/Proxmox/>. This project has since moved, so check where it is maintained now and read the script before running it.
 
-You will  then be prompted to create an account 
+When the install finishes it prints the address the WireGuard web interface listens on, for example `192.168.x.x:10086`.
 
-<h3>3️⃣ On the homepage click on configuration where you will be able to create the WireGuard tunnel to create the VPN connection </h3>
+### 2. Sign in
 
-  ![image](https://github.com/user-attachments/assets/11ad6b59-51df-4c76-9cf6-ff0ee1a85bcd)
+Open that address in a browser to reach the sign-in page.
 
- set listen port to 1194, and for the ip address use 10.0.0.1/24
+![WireGuard sign-in page](https://github.com/user-attachments/assets/47d2992c-74a2-45a7-8c40-d186ab0e9865)
 
-<h3>4️⃣ After that you will need to create the actual client in order to use the VPN </h3>
+The default credentials are `admin` / `admin`. **Change them straight away.** You will be prompted to create an account.
 
-## click this button:
-![image](https://github.com/user-attachments/assets/7f569cb8-fa26-44f7-bdfc-c3a7220888fa)
+### 3. Create the tunnel
 
-**you can leave the settings as default**
+On the home page open **Configuration** and create the WireGuard tunnel. Set the listen port (I used `1194`) and the tunnel address (`10.0.0.1/24`).
 
+![WireGuard configuration](https://github.com/user-attachments/assets/11ad6b59-51df-4c76-9cf6-ff0ee1a85bcd)
 
-Then VPN will be ready ❗
+### 4. Create a client
 
+Click the button to add a client. The default settings are fine.
 
- <h1> If you are installing Tailscale follow this following steps: </h1> 
+![Add client button](https://github.com/user-attachments/assets/7f569cb8-fa26-44f7-bdfc-c3a7220888fa)
 
-  <h3>1️⃣ Install Tailscale inside our container </h3>
-  
-  SSH into the into the container, and run this script:
-  
-  curl -fsSL https://tailscale.com/install.sh | sh
-  ## Script Source:(https://tailscale.com/download/linux)
+Import the client configuration into the WireGuard app on your device. For access from outside your home network, forward the listen port (UDP) on your router to the container's IP address. The VPN is then ready.
 
-  **Enabling SSH connection in the container**
-  
-  Log in to the container using default user name root and password you picked when you set it up
-  then type this to enable a SSH connection:
-  
-  nano /etc/ssh/sshd_config
-  
-  Find PermitRootLogin and remove # and add yes after it
+---
 
-  ![image](https://github.com/user-attachments/assets/fc8a4ccb-9389-4530-ad1c-167e0d1227e1)
+## Option B: Tailscale
 
-  
-  ctrl + O to save and the ctrl + X to exit nano mode
+### 1. Install Tailscale in the container
 
- <h3>2️⃣ Before setting up Tailscale, enable IPv4 and IPv6 forwarding to allow subnet advertising.</h3>
+Inside the container, install Tailscale with the official script. Review it first at <https://tailscale.com/download/linux>:
 
- to enable that use this nano command :
+```bash
+curl -fsSL https://tailscale.com/install.sh | sh
+```
 
- **nano /etc/sysctl.conf**
+**Optional: enable root SSH login for this lab.** Log in to the container as `root` with the password you set, then edit the SSH configuration:
 
-  scroll down and uncomment the lines like the image shown below :
+```bash
+nano /etc/ssh/sshd_config
+```
 
-  ![image](https://github.com/user-attachments/assets/1df0995f-1e4b-423d-b808-86fc269048ee)
+Find `PermitRootLogin`, remove the leading `#` and set it to `yes`. Save with Ctrl+O, exit with Ctrl+X, and restart SSH. Switch to key-based login and disable this afterwards.
 
-  ctrl + O to save and the ctrl + X to exit nano mode
+![Editing PermitRootLogin](https://github.com/user-attachments/assets/fc8a4ccb-9389-4530-ad1c-167e0d1227e1)
 
-  **SHUTDOWN THE CONTAINER**
-  
-  <h3>3️⃣Run command lines into Proxmox main node in SSH</h3>
+### 2. Enable IP forwarding
 
-  enter this command :
+To advertise subnets, enable IPv4 and IPv6 forwarding:
 
- nano /etc/pve/lxc/103.conf
+```bash
+nano /etc/sysctl.conf
+```
 
-  **NOTE** 103 is my LXC ID in your case it might be different
+Uncomment the forwarding lines shown below, save, then **shut down the container**.
 
-  then add this two command lines below the unpriveleged line:
-  
+![sysctl forwarding settings](https://github.com/user-attachments/assets/1df0995f-1e4b-423d-b808-86fc269048ee)
+
+### 3. Give the container access to the TUN device
+
+On the Proxmox node, edit the container's config. `103` is my container's ID; yours will differ.
+
+```bash
+nano /etc/pve/lxc/103.conf
+```
+
+Add these two lines below the `unprivileged` line:
+
+```
 lxc.cgroup2.devices.allow: c 10:200 rwm
-
 lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file
+```
 
-**Script Source: https://tailscale.com/kb/1130/lxc-unprivileged**
+Source: [Tailscale in an unprivileged LXC container](https://tailscale.com/kb/1130/lxc-unprivileged).
 
-![image](https://github.com/user-attachments/assets/ff7c3e5a-7e0e-446a-b575-0221a6152b64)
+![LXC configuration](https://github.com/user-attachments/assets/ff7c3e5a-7e0e-446a-b575-0221a6152b64)
 
-<h3>4️⃣ TAILSCALE IS UP AND READY</h3>
+### 4. Start Tailscale
 
-Start the container by running:
+Start the container and run the command below. Replace the example subnet with your own LAN range in CIDR notation:
 
-tailscale up --advertise routes=**YOUR IP ADDRESS** --advertise-exit-node
+```bash
+tailscale up --advertise-routes=192.168.1.0/24 --advertise-exit-node
+```
 
-**scripts:** 
+References: [subnet routers](https://tailscale.com/kb/1019/subnets) and [exit nodes](https://tailscale.com/kb/1408/quick-guide-exit-nodes).
 
-https://tailscale.com/kb/1019/subnets
+Tailscale prints a URL. Open it and sign in to connect the machine.
 
-https://tailscale.com/kb/1408/quick-guide-exit-nodes
+### 5. Approve the routes in the admin console
 
-it will give you and url and paste it into your search bar and you will be prompted to log in into tailscale
+In the Tailscale admin console, open the three-dot menu for the new machine and:
 
-you will then be connected 
+1. Choose **Disable key expiry**, so the connection does not lapse.
+2. Choose **Edit route settings** and enable both the **subnet route** and the **exit node**.
 
+![Route settings](https://github.com/user-attachments/assets/8c80bc8c-a785-47a7-b9d0-f2e5ce6ae351)
 
-**NOTE** : make sure to disable key expiry and enable both subnet route and exit node you can do that by :
+---
 
-click on the three dots of your newly created tailscale machine 
+## Result
 
-click disable key expiry
+You can now reach your Proxmox web interface and the rest of your lab securely from anywhere, through either WireGuard or Tailscale.
 
-click on the three dots again and right click on edit route settings and enable both it should look like the image below
+## Hardening checklist
 
-  ![image](https://github.com/user-attachments/assets/8c80bc8c-a785-47a7-b9d0-f2e5ce6ae351)
-
-# Congratulations! 🎉 You have successfully set up **WireGuard/Tailscale VPN on Proxmox**. Now, you can securely access your Proxmox web interface from anywhere
-
+- Change all default passwords.
+- Use SSH keys, and turn off root password login.
+- Keep Proxmox, the container and the VPN software updated.
+- Expose only the ports you need (WireGuard's UDP port, if you chose that option).
