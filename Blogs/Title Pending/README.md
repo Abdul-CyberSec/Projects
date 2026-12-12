@@ -1,78 +1,79 @@
-> I’m using two NCSC sources to build my knowledge for 2026 [1] [2]
+# Cyber Threat and Cloud Resilience in the Age of AI
 
-[1]: https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027
-[2]: https://www.ncsc.gov.uk/collection/cloud
+> This post draws on two NCSC sources: *[The impact of AI on cyber threat from now to 2027](https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027)* and the *[NCSC cloud security collection](https://www.ncsc.gov.uk/collection/cloud)*.
 
-## This blog is aimed to address
-1.   **Where the cyber threat is heading (2026 --> ), especially with AI**  
-2.   **How to interpret “recent cloud outages” through a resilience and security lens**
+## What this post covers
 
-## Scope 
-- AI is expected to amplify existing threats.   
-- Cloud dependency means reliability issues can cascade far beyond a single service or region
+1. Where the cyber threat is heading from 2026, especially with AI.
+2. How to read recent cloud outages through a resilience and security lens.
 
+Two ideas run through it:
 
-## AI is a catalyst for cybercrime
-The NCSC’s assessment focuses on how AI developments may affect cyber threat between now and 2027.   
+- AI is expected to amplify existing threats.
+- Cloud dependency means a reliability problem can cascade well beyond one service or region.
 
-The practical defender interpretation:
-- AI boosts scale and efficiency across intrusion steps (social engineering, vulnerability research, exploitation workflows, malware generation).
-- That increases pressure on basic disciplines such as: patching, hardening, detection, and response speed.   
+## AI as a catalyst for cybercrime
 
----
+The NCSC's assessment looks at how AI developments may affect the cyber threat between now and 2027. The practical reading for a defender:
 
-## Recent cloud outages reveal about resilience
-When cloud outages happen, they often expose the “hidden” dependencies that resilience plans ignore (DNS, control planes, automation, and provider dependency chains).
+- AI can increase the scale and efficiency of intrusion steps: social engineering, vulnerability research, exploitation workflows and malware development.
+- That puts more pressure on the basics: patching, hardening, detection and response speed.
 
-###  [AWS US-EAST-1] (Oct 20, 2025) — DNS and service dependency blast radius
-[AWS US-EAST-1]: https://medium.com/@ismailkovvuru/aws-us-east-1-dns-dynamodb-outage-oct-20-2025-root-cause-lessons-and-the-future-of-cloud-47bd1848a0c8
+## What cloud outages reveal about resilience
 
-Reuters reported the outage involved a DNS problem that prevented applications from resolving the correct address for the DynamoDB API, disrupting many online services.   
+Outages often expose hidden dependencies that resilience plans ignore: DNS, control planes, automation and chains of provider dependencies.
 
-**What this suggests as a cloud customer:**
-- “Multi-region” isn’t enough if your architecture still has central dependencies (like DNS resolution or regional control-plane assumptions).
+### Example: AWS US-EAST-1, 20 October 2025
 
----
+Per a [third-party write-up](https://medium.com/@ismailkovvuru/aws-us-east-1-dns-dynamodb-outage-oct-20-2025-root-cause-lessons-and-the-future-of-cloud-47bd1848a0c8), the outage involved a DNS problem that stopped applications resolving the correct address for the DynamoDB API, which disrupted many online services. *(To do: replace this with AWS's own post-event summary or another primary source.)*
 
-## Connecting the dots
-These two trends reinforce each other:
+**Lesson for cloud customers:** a multi-region design is not enough if the architecture still depends on a central component, such as DNS resolution or a single region's control plane.
 
-- **AI pressure** means that faster, more scalable attempts → shorter time to exploit → defenders must reduce delay.   
-- **Cloud dependency** outages and control-plane issues can reduce your ability to deploy mitigations or recover quickly.   
+## Connecting the two trends
 
-So resilience becomes a security capability:
-- Patch fast  
-- Detect early  
-- Recover reliably  
-- Repeat at scale  
+The trends reinforce each other:
 
----
+- **AI pressure** means faster, more scalable attacks and less time between a vulnerability becoming known and being exploited, so defenders must cut delays.
+- **Cloud dependency** means outages and control-plane failures can slow a defender's ability to deploy mitigations or recover.
 
-## What good practices looks like (NCSC Cloud Principles)
-I’m using the NCSC Cloud Security Principles as a backbone (covering areas like data protection, asset protection & resilience, separation, governance, operational security, identity, audit, and secure use).   
+Resilience is therefore a security capability: patch fast, detect early, recover reliably, and repeat at scale.
 
-### A) Reduce the exploit window (AI-era reality)
-- Maintain an asset inventory and exposure view (internet-facing first).
+## Good practice
+
+The NCSC Cloud Security Principles make a useful backbone. They cover data protection, asset protection and resilience, separation, governance, operational security, identity, audit and secure use.
+
+### A. Shrink the exploit window
+
+- Keep an asset inventory and a view of exposure, starting with internet-facing systems.
 - Define patch SLAs and track compliance.
-- Continuous scanning + prioritisation (not “scan sometimes and panic”).
+- Scan continuously and prioritise findings, rather than scanning occasionally and reacting in a panic.
 
-### B) Design for provider disruption (cloud-era reality)
-- Map dependencies: DNS, identity, control plane, regions, third-party SaaS.
-- Decide what must fail over vs what can degrade gracefully.
-- Maintain a “provider outage” runbook (not only “security incident” runbooks).
+### B. Design for provider disruption
 
-### C) Treat control-plane access as a critical dependency
-- Break-glass access procedures.
-- Alternative deployment paths where feasible.
-- Practice “deploy under partial outage” game days.   
+- Map dependencies: DNS, identity, control plane, regions and third-party SaaS.
+- Decide what must fail over and what can degrade gracefully.
+- Keep a provider-outage runbook as well as security-incident runbooks.
 
-### D) Make observability a resilience control
-- Centralise logs (and protect them).
-- Monitor auth, token usage, config changes, and control plane events.
-- Test that investigation still works under degraded conditions.   
+### C. Treat control-plane access as critical
 
-### E) Build a learning loop (the “disclosure” mindset)
-Borrowing the spirit of adapting security programs to new failure modes: treat outages like inputs to a structured improvement cycle:
+- Define break-glass access procedures.
+- Provide alternative deployment paths where feasible.
+- Practise deploying under a partial outage with game days.
+
+### D. Make observability a resilience control
+
+- Centralise logs, and protect them.
+- Monitor authentication, token use, configuration changes and control-plane events.
+- Test that investigation still works when systems are degraded.
+
+### E. Build a learning loop
+
+Treat each outage as input to a structured improvement cycle:
+
 - Capture timelines.
-- Run internal PIRs even if the provider publishes one.
-- Track remediation actions to closure.   
+- Run your own post-incident reviews, even if the provider publishes one.
+- Track remediation actions to completion.
+
+## Takeaway
+
+Assume that attackers will move faster and that your providers will occasionally fail. Resilient organisations plan for both and rehearse the response before they need it.
