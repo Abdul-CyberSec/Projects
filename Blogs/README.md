@@ -1,1 +1,8 @@
-I will be posting blogs about various topics in cybersecurity because I am passionate about staying ahead in this ever-evolving field. Cybersecurity is crucial in today's digital world, and I believe sharing knowledge and insights on trends, threats, and best practices can help others strengthen their security posture. Through these blogs, I aim to contribute to the community by providing practical advice, highlighting emerging challenges, and exploring innovative solutions to safeguard our online spaces.
+# Blogs
+
+Short pieces on cybersecurity topics: trends, threats and practical defences. I write them to stay current in a fast-moving field and to share what I learn.
+
+| Post | Summary |
+| --- | --- |
+| [Data Masking](Data%20Masking) | What data masking is, the main types and techniques, and why it matters for compliance |
+| [Title Pending](Title%20Pending) | Where the cyber threat is heading with AI, and what recent cloud outages teach about resilience |
