@@ -1,157 +1,64 @@
-<h2>Controls Assessment Checklist</h2>
-<p>Does Botium Toys currently have this controls in place?</p>
+# Controls and Compliance Checklist
 
-<table>
-  <tr>
-    <th>Control</th>
-    <th>Yes</th>
-    <th>No</th>
-  </tr>
-  <tr>
-    <td>Least Privilege</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Disaster recovery plans</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Password policies</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Separation of duties</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Firewall</td>
-    <td>&#10004;</td><td></td>
-  </tr>
-  <tr>
-    <td>Intrusion detection system (IDS)</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Backups</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Antivirus software</td>
-    <td>&#10004;</td><td></td>
-  </tr>
-  <tr>
-    <td>Manual monitoring, maintenance, and intervention for legacy systems</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Encryption</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Password management system</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Locks (offices, storefront, warehouse)</td>
-    <td>&#10004;</td><td></td>
-  </tr>
-  <tr>
-    <td>Closed-circuit television (CCTV) surveillance</td>
-    <td>&#10004;</td><td></td>
-  </tr>
-  <tr>
-    <td>Fire detection/prevention (fire alarm, sprinkler system, etc.)</td>
-    <td>&#10004;</td><td></td>
-  </tr>
-</table>
+Botium Toys is a fictional company. Each item answers one question: does the company currently have this control, or follow this best practice?
 
-<h2>Compliance Checklist</h2>
-<p><strong>Question:</strong> Does Botium Toys currently adhere to this compliance best practice?</p>
+## Controls assessment
 
-<table>
-  <tr>
-    <th>Best Practice</th>
-    <th>Yes</th>
-    <th>No</th>
-  </tr>
-  <tr>
-    <td>Only authorized users have access to customers’ credit card information.</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Credit card information is stored, accepted, processed, and transmitted internally in a secure environment.</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Implement data encryption procedures to better secure credit card transaction touchpoints and data.</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Adopt secure password management policies.</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-</table>
+| Control | In place? |
+| --- | :---: |
+| Least privilege | ❌ No |
+| Disaster recovery plans | ❌ No |
+| Password policies | ❌ No |
+| Separation of duties | ❌ No |
+| Firewall | ✅ Yes |
+| Intrusion detection system (IDS) | ❌ No |
+| Backups | ❌ No |
+| Antivirus software | ✅ Yes |
+| Manual monitoring, maintenance and intervention for legacy systems | ❌ No |
+| Encryption | ❌ No |
+| Password management system | ❌ No |
+| Locks (offices, storefront, warehouse) | ✅ Yes |
+| Closed-circuit television (CCTV) | ✅ Yes |
+| Fire detection and prevention (alarm, sprinklers, etc.) | ✅ Yes |
 
-<h2>GDPR Compliance Checklist</h2>
-<p><strong>Question:</strong> Does Botium Toys currently adhere to this GDPR best practice?</p>
+A password policy exists, but it is weak and below current minimum complexity requirements, so it is marked "No". See the [risk assessment](../Risk%20Assesment).
 
-<table>
-  <tr>
-    <th>Best Practice</th>
-    <th>Yes</th>
-    <th>No</th>
-  </tr>
+## Compliance assessment
 
-  <tr>
-    <td>E.U. customers’ data is kept private/secured.</td>
-    <td></td><td>&#10006;</td>
-  </tr>
+### Payment Card Industry Data Security Standard (PCI DSS)
 
-  <tr>
-    <td>There is a plan in place to notify E.U. customers within 72 hours if their data is compromised/there is a breach.</td>
-    <td>&#10004;</td><td></td>
-  </tr>
+| Best practice | Followed? |
+| --- | :---: |
+| Only authorised users have access to customers' credit card information | ❌ No |
+| Card information is stored, accepted, processed and transmitted in a secure environment | ❌ No |
+| Data encryption is used to protect card transaction touchpoints and data | ❌ No |
+| Secure password management policies are adopted | ❌ No |
 
-  <tr>
-    <td>Ensure data is properly classified and inventoried.</td>
-    <td></td><td>&#10006;</td>
-  </tr>
+### General Data Protection Regulation (GDPR)
 
-  <tr>
-    <td>Enforce privacy policies, procedures, and processes to properly document and maintain data.</td>
-    <td>&#10004;</td><td></td>
-  </tr>
+| Best practice | Followed? |
+| --- | :---: |
+| E.U. customers' data is kept private and secure | ❌ No |
+| A plan exists to notify E.U. customers within 72 hours of a breach | ✅ Yes |
+| Data is properly classified and inventoried | ❌ No |
+| Privacy policies, procedures and processes are enforced to document and maintain data | ✅ Yes |
 
-</table>
+### System and Organization Controls (SOC 1 and SOC 2)
 
+| Best practice | Followed? |
+| --- | :---: |
+| User access policies are established | ❌ No |
+| Sensitive data (PII/SPII) is confidential and private | ❌ No |
+| Data integrity ensures data is consistent, complete, accurate and validated | ✅ Yes |
+| Data is available to authorised individuals | ✅ Yes |
 
-<h2>SOC Compliance Checklist (SOC 1 / SOC 2)</h2>
-<p><strong>Question:</strong> Does Botium Toys currently adhere to this compliance best practice?</p>
+## Recommendations
 
-<table>
-  <tr>
-    <th>Best Practice</th>
-    <th>Yes</th>
-    <th>No</th>
-  </tr>
-  <tr>
-    <td>User access policies are established.</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Sensitive data (PII/SPII) is confidential/private.</td>
-    <td></td><td>&#10006;</td>
-  </tr>
-  <tr>
-    <td>Data integrity ensures the data is consistent, complete, accurate, and validated.</td>
-    <td>&#10004;</td><td></td>
-  </tr>
-  <tr>
-    <td>Data is available to individuals authorized to access it.</td>
-    <td>&#10004;</td><td></td>
-  </tr>
-</table>
+To strengthen its security posture, the IT manager should implement the missing controls, in this order of urgency:
 
-<h2> Recommendations </h2>
-
-<p> To strenghten Botium Toys security posture, the IT manager must implement several missing controls. The organization should enforce Least Privilege (this will improve user access poilicies), a comprehensive disaster recovery plans, needs to improve their password policy and adhere to password complexity requirements, establish separation of duties, neeeds to integrate IDS/IPS to identify and mitigate suspicious network activity , regular backups, make sure that intervention for legacy systems are clear and that there are schedules in place to patch them, encryption to ensure confidentiality (of SPII), enforce a centralized password management . </p>
+1. **Protect cardholder data and PII/SPII.** Encrypt it, and restrict access with least privilege and separation of duties. This addresses the highest compliance and breach risk.
+2. **Fix authentication.** Strengthen the password policy to meet current complexity requirements and adopt a centralised password management system to enforce it.
+3. **Prepare for incidents.** Write a disaster recovery plan and take regular backups of critical data.
+4. **Improve detection.** Deploy an IDS/IPS to identify and respond to suspicious network activity.
+5. **Manage legacy systems.** Set a regular schedule for monitoring and patching them, with clear intervention steps.
+6. **Know the data.** Classify and inventory assets and data, which also supports GDPR compliance.
