@@ -1,0 +1,17 @@
+#cloud-config
+hostname: MON01
+fqdn: MON01.lab.local
+users:
+  - name: abdul
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAA...REPLACE_WITH_YOUR_PUBLIC_KEY
+package_update: true
+packages: [qemu-guest-agent, curl]
+runcmd:
+  - systemctl enable --now qemu-guest-agent
+  - apt-get install -y docker.io
+  - docker run -d --restart=always -p 3001:3001 -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:1
+  - touch /root/SETUP-DONE

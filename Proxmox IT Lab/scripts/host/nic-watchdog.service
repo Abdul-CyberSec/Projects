@@ -1,0 +1,5 @@
+[Unit]
+Description=Bring enp2s0 back if its link drops
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nic-watchdog.sh

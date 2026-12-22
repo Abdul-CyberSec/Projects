@@ -1,0 +1,7 @@
+[Unit]
+Description=Check enp2s0 link every minute
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+[Install]
+WantedBy=timers.target

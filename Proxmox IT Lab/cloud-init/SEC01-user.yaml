@@ -1,0 +1,16 @@
+#cloud-config
+hostname: SEC01
+fqdn: SEC01.lab.local
+users:
+  - name: abdul
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAA...REPLACE_WITH_YOUR_PUBLIC_KEY
+package_update: true
+packages: [qemu-guest-agent, curl]
+runcmd:
+  - systemctl enable --now qemu-guest-agent
+  - bash -c 'for v in 4.20 4.19 4.18 4.17 4.16 4.15 4.14 4.13 4.12 4.11 4.10 4.9; do curl -sfI https://packages.wazuh.com/$v/wazuh-install.sh >/dev/null && echo $v > /root/wazuh-version && break; done'
+  - bash -c 'cd /root && curl -sO https://packages.wazuh.com/$(cat /root/wazuh-version)/wazuh-install.sh && bash wazuh-install.sh -a > /root/wazuh-install.log 2>&1; touch /root/SETUP-DONE'

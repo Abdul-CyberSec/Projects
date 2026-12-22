@@ -13,6 +13,7 @@ Feedback, corrections and suggestions for improvement are welcome. Open an issue
 | [Wireshark](Wireshark%20) | Capturing traffic, applying display filters and inspecting packets |
 | [Vulnerability Management 101](Vulnerability%20Management%20101%20) | Scanning a Windows VM with Nessus Essentials, with and without credentials, and remediating the findings |
 | [Remote Access VPN Setup](Remote%20Access%20VPN%20Setup) | WireGuard or Tailscale in an LXC container on Proxmox, for remote access without exposing ports |
+| [Proxmox IT Lab](Proxmox%20IT%20Lab) | A small company network on one Proxmox server: Windows Server domain, Windows 11 client, OPNsense with VLANs, Nessus, Uptime Kuma and Wazuh, built with scripts, cloud-init and unattended Windows installs |
 | [Real World Networking: Small Office LAN](Real%20World%20Networking%3A%20Setting%20Up%20a%20Small%20Office%20LAN) | Cabling and addressing a small office network |
 | [Conducting a Security Audit](Conducting%20a%20Security%20Audit%20) | An internal audit of a fictional company against NIST CSF: controls, compliance and risk |
 | [Cyber Intelligence OS](Cyber%20Intelligence%20OS%20-%20Automated%20Threat%20Intelligence%20Newsletter) | Automated threat intelligence newsletter |
